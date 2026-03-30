@@ -1,0 +1,43 @@
+{
+  "name": "hooksmith",
+  "version": "1.0.0",
+  "description": "Forge scroll-stopping hooks for any product. 18 proven frameworks. Zero deps, zero API keys.",
+  "main": "lib/generator.js",
+  "bin": {
+    "hooksmith": "bin/cli.js"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "test": "node bin/cli.js \"test product\" && echo 'Tests passed'"
+  },
+  "keywords": [
+    "hooks",
+    "copywriting",
+    "marketing",
+    "content",
+    "social-media",
+    "cli",
+    "tiktok",
+    "twitter",
+    "linkedin",
+    "headlines",
+    "copy",
+    "frameworks"
+  ],
+  "author": "SlashImagine",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SlashImagine/hooksmith.git"
+  },
+  "homepage": "https://slashimagine.github.io/hooksmith/",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ]
+}

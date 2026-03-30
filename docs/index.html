@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hooksmith — forge scroll-stopping hooks for any product</title>
+  <meta name="description" content="Generate scroll-stopping hooks using 18 proven copywriting frameworks. Zero deps, zero API keys. One command." />
+  <meta property="og:title" content="hooksmith" />
+  <meta property="og:description" content="Forge scroll-stopping hooks for any product. 18 proven frameworks. Zero deps." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://slashimagine.github.io/hooksmith/" />
+  <style>
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: #0a0a0a;
+  color: #f0f0f0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Tokens ── */
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface-2: #181818;
+  --border: #232323;
+  --border-2: #2e2e2e;
+  --text: #f0f0f0;
+  --muted: #888;
+  --muted-2: #555;
+  --accent: #00e87a;
+  --accent-dim: rgba(0, 232, 122, 0.10);
+  --accent-border: rgba(0, 232, 122, 0.30);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34, 211, 238, 0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167, 139, 250, 0.10);
+  --orange: #fb923c;
+  --red: #ff5c5c;
+  --yellow: #fbbf24;
+  --max: 1080px;
+  --r: 10px;
+  --mono: 'SF Mono', 'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'Menlo', 'Consolas', monospace;
+}
+
+/* ── Typography ── */
+h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+p { color: var(--muted); }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ── Nav ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.nav-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.logo-hook { color: var(--accent); }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a {
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--text); }
+
+/* ── Hero ── */
+.hero {
+  padding: 100px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 600px;
+  background: radial-gradient(ellipse at center, rgba(0,232,122,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner { max-width: var(--max); margin: 0 auto; position: relative; }
+.hero-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1px solid var(--border-2);
+  border-radius: 20px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 32px;
+  background: var(--surface);
+  letter-spacing: 0.02em;
+}
+.hero h1 { margin-bottom: 24px; }
+.accent { color: var(--accent); }
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 580px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+/* ── CTA ── */
+.cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+.cta-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r);
+  cursor: pointer;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  transition: all 0.15s;
+}
+.cta-copy:hover { border-color: var(--accent-border); background: var(--accent-dim); }
+.cta-copy:active { transform: scale(0.98); }
+.cta-icon { color: var(--muted); flex-shrink: 0; transition: color 0.15s; }
+.cta-copy:hover .cta-icon { color: var(--accent); }
+.cta-secondary {
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: color 0.15s;
+  padding: 14px 0;
+}
+.cta-secondary:hover { color: var(--text); }
+
+/* ── Terminal ── */
+.terminal {
+  max-width: 700px;
+  margin: 0 auto;
+  border: 1px solid var(--border-2);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0e0e0e;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.03), 0 32px 80px rgba(0,0,0,0.6), 0 0 60px rgba(0,232,122,0.04);
+  text-align: left;
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: #111;
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot-red { background: #ff5f57; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #28c840; }
+.terminal-title {
+  flex: 1;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted-2);
+  font-family: var(--mono);
+}
+.terminal-body {
+  padding: 20px 24px;
+  min-height: 280px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+.t-cmd { color: var(--accent); }
+.t-dim { color: var(--muted-2); }
+.t-head { color: var(--text); font-weight: 600; }
+.t-framework { color: var(--cyan); font-weight: 500; }
+.t-num { color: var(--muted); }
+.t-hook { color: #e0e0e0; }
+.t-emoji { }
+.cursor { display: inline-block; animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ── Sections ── */
+.section-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.section-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted-2);
+  margin-bottom: 24px;
+}
+
+section {
+  padding: 100px 24px;
+}
+
+/* ── How It Works ── */
+.how { border-top: 1px solid var(--border); }
+.steps {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.step {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px 24px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.step:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+.step-num {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.step h3 { margin-bottom: 8px; color: var(--text); }
+.step p { font-size: 0.9rem; }
+.step-divider {
+  font-family: var(--mono);
+  color: var(--muted-2);
+  font-size: 1.2rem;
+  padding-top: 40px;
+  flex-shrink: 0;
+}
+
+/* ── Frameworks Grid ── */
+.frameworks-section { border-top: 1px solid var(--border); }
+.frameworks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+.fw-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.fw-card:hover { border-color: var(--accent-border); transform: translateY(-1px); }
+.fw-emoji { font-size: 1.3rem; flex-shrink: 0; }
+.fw-info {}
+.fw-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.fw-pattern {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+/* ── Platform Section ── */
+.platform-section { border-top: 1px solid var(--border); }
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.plat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px 20px;
+  transition: border-color 0.2s;
+}
+.plat-card:hover { border-color: var(--accent-border); }
+.plat-name {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.plat-flag {
+  font-size: 0.72rem;
+  color: var(--muted-2);
+  font-family: var(--mono);
+  margin-bottom: 10px;
+}
+.plat-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.plat-example {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+/* ── Example Output ── */
+.example-section { border-top: 1px solid var(--border); }
+.example-terminal {
+  max-width: 700px;
+  margin: 32px auto 0;
+  border: 1px solid var(--border-2);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0e0e0e;
+  text-align: left;
+}
+.example-terminal .terminal-body {
+  font-size: 0.78rem;
+  min-height: auto;
+  padding: 20px 24px;
+}
+
+/* ── Install Section ── */
+.install-section {
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.install-section h2 { margin-bottom: 8px; }
+.install-section .section-sub {
+  color: var(--muted);
+  margin-bottom: 40px;
+  font-size: 1rem;
+}
+.install-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.install-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.install-block:hover { border-color: var(--accent-border); }
+.install-cmd {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  color: var(--accent);
+}
+.install-label {
+  font-size: 0.75rem;
+  color: var(--muted-2);
+}
+.copy-icon {
+  color: var(--muted-2);
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+.install-block:hover .copy-icon { color: var(--accent); }
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 24px;
+  text-align: center;
+}
+.footer-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.footer-logo {
+  font-family: var(--mono);
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+.footer-links a {
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+.footer-links a:hover { color: var(--text); }
+.footer-copy {
+  font-size: 0.75rem;
+  color: var(--muted-2);
+}
+
+/* ── Animations ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .hero { padding: 60px 20px 60px; }
+  section { padding: 60px 20px; }
+  .steps { flex-direction: column; }
+  .step-divider { display: none; }
+  .frameworks-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .platform-grid { grid-template-columns: 1fr; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 0.8rem; }
+  .terminal-body { font-size: 0.72rem; padding: 16px; min-height: 240px; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 2rem; }
+  .cta-copy { font-size: 0.82rem; padding: 12px 16px; }
+  .frameworks-grid { grid-template-columns: 1fr 1fr; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">🪝 <span class="logo-hook">hook</span>smith</a>
+      <div class="nav-links">
+        <a href="#frameworks">Frameworks</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/SlashImagine/hooksmith" target="_blank">GitHub →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Open source · Zero dependencies · Node 16+</div>
+      <h1>Forge scroll-stopping<br/><span class="accent">hooks.</span> Instantly.</h1>
+      <p class="hero-sub">Describe any product. Get hooks powered by 18 proven copywriting frameworks. No AI, no API keys — just smart templates.</p>
+
+      <div class="cta-row">
+        <button class="cta-copy" onclick="copyCmd(this)" data-cmd="npx hooksmith &quot;your product&quot;">
+          <span>$ npx hooksmith "your product"</span>
+          <svg class="cta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+        <a href="https://github.com/SlashImagine/hooksmith" class="cta-secondary" target="_blank">View on GitHub →</a>
+      </div>
+
+      <!-- TERMINAL DEMO -->
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+          <span class="terminal-title">hooksmith</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <span class="cursor">█</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how reveal">
+    <div class="section-inner">
+      <p class="section-label">How it works</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Describe</h3>
+          <p>Give it any product, brand, or topic. A sentence is all it needs.</p>
+        </div>
+        <div class="step-divider">→</div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Generate</h3>
+          <p>18 proven frameworks fill with context-aware, platform-smart copy.</p>
+        </div>
+        <div class="step-divider">→</div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Deploy</h3>
+          <p>Copy your favorite hooks into ads, tweets, videos, landing pages.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 FRAMEWORKS -->
+  <section class="frameworks-section reveal" id="frameworks">
+    <div class="section-inner">
+      <p class="section-label">18 proven frameworks</p>
+      <h2>Every hook pattern<br/>that <span class="accent">actually works.</span></h2>
+      <div class="frameworks-grid">
+        <div class="fw-card"><div class="fw-emoji">🔮</div><div class="fw-info"><div class="fw-name">Curiosity Gap</div><div class="fw-pattern">"What if [X] could [Y]?"</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">🛑</div><div class="fw-info"><div class="fw-name">Pattern Interrupt</div><div class="fw-pattern">"Stop [X]. Start [Y]."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">⚠️</div><div class="fw-info"><div class="fw-name">Fear / Authority</div><div class="fw-pattern">"The #1 mistake..."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">📖</div><div class="fw-info"><div class="fw-name">Story / Curiosity</div><div class="fw-pattern">"I tried [X] for 30 days."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">📋</div><div class="fw-info"><div class="fw-name">Listicle</div><div class="fw-pattern">"[N] things that..."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">🤫</div><div class="fw-info"><div class="fw-name">Insider Knowledge</div><div class="fw-pattern">"Most [audience] don't know..."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">💸</div><div class="fw-info"><div class="fw-name">Loss Aversion</div><div class="fw-pattern">"You're losing [$$] every..."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">🏆</div><div class="fw-info"><div class="fw-name">Social Proof</div><div class="fw-pattern">"[Brand] uses this..."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">⏰</div><div class="fw-info"><div class="fw-name">Urgency / FOMO</div><div class="fw-pattern">"In 2026, [old way] is dead."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">✨</div><div class="fw-info"><div class="fw-name">Benefit-Pain</div><div class="fw-pattern">"The [adj] way without..."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">🚨</div><div class="fw-info"><div class="fw-name">Fear</div><div class="fw-pattern">"Warning: [consequence]..."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">🔥</div><div class="fw-info"><div class="fw-name">Controversy</div><div class="fw-pattern">"[Take] — here's the proof"</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">🦋</div><div class="fw-info"><div class="fw-name">Transformation</div><div class="fw-pattern">"From [bad] to [good]"</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">🎯</div><div class="fw-info"><div class="fw-name">Silver Bullet</div><div class="fw-pattern">"This one thing changed..."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">🕵️</div><div class="fw-info"><div class="fw-name">Exposé</div><div class="fw-pattern">"Nobody talks about..."</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">🌟</div><div class="fw-info"><div class="fw-name">Aspirational</div><div class="fw-pattern">"POV: You just [win]"</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">🧵</div><div class="fw-info"><div class="fw-name">Thread Hook</div><div class="fw-pattern">"🔥 [Claim]. Breakdown:"</div></div></div>
+        <div class="fw-card"><div class="fw-emoji">💎</div><div class="fw-info"><div class="fw-name">Opportunity Cost</div><div class="fw-pattern">"You're leaving [$$] on..."</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM SMART -->
+  <section class="platform-section reveal" id="platforms">
+    <div class="section-inner">
+      <p class="section-label">Platform smart</p>
+      <h2>One product.<br/><span class="accent">Every platform.</span></h2>
+      <div class="platform-grid">
+        <div class="plat-card">
+          <div class="plat-name">TikTok</div>
+          <div class="plat-flag">--platform tiktok</div>
+          <p class="plat-desc">Short, punchy, max 80 chars. Built for the scroll.</p>
+          <div class="plat-example">Stop overthinking fitness. Start crushing results.</div>
+        </div>
+        <div class="plat-card">
+          <div class="plat-name">Twitter / X</div>
+          <div class="plat-flag">--platform twitter</div>
+          <p class="plat-desc">Sharp and concise. Thread-ready. Under 200 chars.</p>
+          <div class="plat-example">🔥 AI marketing is about to change everything. Here's the breakdown:</div>
+        </div>
+        <div class="plat-card">
+          <div class="plat-name">LinkedIn</div>
+          <div class="plat-flag">--platform linkedin</div>
+          <p class="plat-desc">Professional tone. No slang, no hot takes. Boardroom-ready.</p>
+          <div class="plat-example">Perspective: most marketing advice is misguided. Here's what works.</div>
+        </div>
+        <div class="plat-card">
+          <div class="plat-name">Facebook</div>
+          <div class="plat-flag">--platform facebook</div>
+          <p class="plat-desc">Emotional, personal, story-driven. Connects on a human level.</p>
+          <div class="plat-example">Real talk: I replaced manual processes with one tool. The results speak for themselves.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLE OUTPUT -->
+  <section class="example-section reveal">
+    <div class="section-inner">
+      <p class="section-label">Example output</p>
+      <h2>What you <span class="accent">actually get.</span></h2>
+      <div class="example-terminal">
+        <div class="terminal-bar">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+          <span class="terminal-title">hooksmith</span>
+        </div>
+        <div class="terminal-body"><span class="t-cmd">$ hooksmith "premium coffee brand" --count 8</span>
+
+<span class="t-head">🪝 hooksmith</span> <span class="t-dim">— 8 hooks for "premium coffee brand"</span>
+
+<span class="t-framework">━━━ 🔮 CURIOSITY GAP ━━━</span>
+<span class="t-num"> 1.</span> <span class="t-hook">What if your morning coffee could change your entire day?</span>
+<span class="t-num"> 2.</span> <span class="t-hook">What if premium meant something beyond the price tag?</span>
+
+<span class="t-framework">━━━ 🛑 PATTERN INTERRUPT ━━━</span>
+<span class="t-num"> 3.</span> <span class="t-hook">Stop settling for bitter. Start demanding extraordinary.</span>
+
+<span class="t-framework">━━━ 💸 LOSS AVERSION ━━━</span>
+<span class="t-num"> 4.</span> <span class="t-hook">You're spending $5/day on coffee that tastes like compromise.</span>
+
+<span class="t-framework">━━━ 🏆 SOCIAL PROOF ━━━</span>
+<span class="t-num"> 5.</span> <span class="t-hook">Apple's campus runs on this coffee strategy. Here's why.</span>
+
+<span class="t-framework">━━━ 🌟 ASPIRATIONAL ━━━</span>
+<span class="t-num"> 6.</span> <span class="t-hook">POV: You just took your first sip and the world got quieter.</span>
+
+<span class="t-framework">━━━ 🔥 CONTROVERSY ━━━</span>
+<span class="t-num"> 7.</span> <span class="t-hook">Your "premium" coffee is a lie — and here's the proof.</span>
+
+<span class="t-framework">━━━ 💎 OPPORTUNITY COST ━━━</span>
+<span class="t-num"> 8.</span> <span class="t-hook">If you call yourself a coffee lover and haven't tried this, you're missing out.</span>
+
+<span class="t-dim">── 7 frameworks · 8 hooks · hooksmith v1.0.0 ──</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="install-section reveal" id="install">
+    <div class="section-inner">
+      <p class="section-label">Get started</p>
+      <h2>One command.</h2>
+      <p class="section-sub">No install required. Runs immediately. Zero API keys.</p>
+      <div class="install-blocks">
+        <div class="install-block" onclick="copyInstall(this, 'npx hooksmith &quot;your product&quot;')">
+          <div>
+            <div class="install-cmd">$ npx hooksmith "your product"</div>
+            <div class="install-label">Run instantly — no install needed</div>
+          </div>
+          <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </div>
+        <div class="install-block" onclick="copyInstall(this, 'npm install -g hooksmith')">
+          <div>
+            <div class="install-cmd">$ npm install -g hooksmith</div>
+            <div class="install-label">Install globally</div>
+          </div>
+          <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </div>
+        <div class="install-block" onclick="copyInstall(this, 'git clone https://github.com/SlashImagine/hooksmith')">
+          <div>
+            <div class="install-cmd">$ git clone https://github.com/SlashImagine/hooksmith</div>
+            <div class="install-label">Clone from source</div>
+          </div>
+          <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">🪝 hooksmith</div>
+      <div class="footer-links">
+        <a href="https://github.com/SlashImagine/hooksmith" target="_blank">GitHub</a>
+        <a href="https://github.com/SlashImagine/hooksmith/issues" target="_blank">Issues</a>
+        <a href="https://github.com/SlashImagine" target="_blank">SlashImagine</a>
+      </div>
+      <div class="footer-copy">MIT License · Made by SlashImagine</div>
+    </div>
+  </footer>
+
+  <script>
+  // ── Reveal on scroll ──
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // ── Terminal typing animation ──
+  const terminalLines = [
+    { text: '$ hooksmith "AI marketing tool for small businesses"', cls: 't-cmd', delay: 40 },
+    { text: '', cls: '', delay: 400 },
+    { text: '🪝 hooksmith — 6 hooks for "AI marketing tool"', cls: 't-head', delay: 0 },
+    { text: '', cls: '', delay: 200 },
+    { text: '━━━ 🔮 CURIOSITY GAP ━━━', cls: 't-framework', delay: 0 },
+    { text: ' 1. What if your marketing wrote itself while you slept?', cls: 't-hook', delay: 0 },
+    { text: '', cls: '', delay: 100 },
+    { text: '━━━ 🛑 PATTERN INTERRUPT ━━━', cls: 't-framework', delay: 0 },
+    { text: ' 2. Stop hiring agencies. Start generating in seconds.', cls: 't-hook', delay: 0 },
+    { text: '', cls: '', delay: 100 },
+    { text: '━━━ 💸 LOSS AVERSION ━━━', cls: 't-framework', delay: 0 },
+    { text: ' 3. You\'re burning $3,000/month on ads a machine writes better.', cls: 't-hook', delay: 0 },
+    { text: '', cls: '', delay: 100 },
+    { text: '━━━ 🏆 SOCIAL PROOF ━━━', cls: 't-framework', delay: 0 },
+    { text: ' 4. Shopify uses this marketing strategy. Here\'s why.', cls: 't-hook', delay: 0 },
+    { text: '', cls: '', delay: 100 },
+    { text: '━━━ 🔥 CONTROVERSY ━━━', cls: 't-framework', delay: 0 },
+    { text: ' 5. Most marketing advice is wrong. Here\'s what works.', cls: 't-hook', delay: 0 },
+    { text: '', cls: '', delay: 100 },
+    { text: '━━━ 🌟 ASPIRATIONAL ━━━', cls: 't-framework', delay: 0 },
+    { text: ' 6. POV: Your marketing runs itself while you sleep.', cls: 't-hook', delay: 0 },
+    { text: '', cls: '', delay: 100 },
+    { text: '── 6 frameworks · 6 hooks · hooksmith v1.0.0 ──', cls: 't-dim', delay: 0 },
+  ];
+
+  async function runTerminal() {
+    const body = document.getElementById('terminal-body');
+    body.innerHTML = '';
+    
+    for (const line of terminalLines) {
+      if (line.delay > 0 && line.cls === 't-cmd') {
+        // Type the command character by character
+        const span = document.createElement('span');
+        span.className = line.cls;
+        body.appendChild(span);
+        for (const ch of line.text) {
+          span.textContent += ch;
+          await sleep(line.delay);
+        }
+        body.appendChild(document.createTextNode('\n'));
+      } else {
+        await sleep(line.delay || 60);
+        const span = document.createElement('span');
+        span.className = line.cls;
+        span.textContent = line.text;
+        body.appendChild(span);
+        body.appendChild(document.createTextNode('\n'));
+      }
+    }
+    
+    // Add blinking cursor
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    cursor.textContent = '█';
+    body.appendChild(cursor);
+  }
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  // Start animation when terminal is visible
+  const termObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        termObs.unobserve(e.target);
+        setTimeout(runTerminal, 300);
+      }
+    });
+  }, { threshold: 0.3 });
+  termObs.observe(document.querySelector('.terminal'));
+
+  // ── Copy handlers ──
+  function copyCmd(btn) {
+    const cmd = btn.getAttribute('data-cmd');
+    navigator.clipboard.writeText(cmd).then(() => {
+      btn.style.borderColor = 'var(--accent-border)';
+      btn.style.color = 'var(--accent)';
+      const orig = btn.querySelector('span').textContent;
+      btn.querySelector('span').textContent = '✓ Copied!';
+      setTimeout(() => {
+        btn.querySelector('span').textContent = orig;
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }, 1500);
+    });
+  }
+
+  function copyInstall(el, cmd) {
+    navigator.clipboard.writeText(cmd).then(() => {
+      const label = el.querySelector('.install-label');
+      const orig = label.textContent;
+      label.textContent = '✓ Copied to clipboard';
+      label.style.color = 'var(--accent)';
+      setTimeout(() => {
+        label.textContent = orig;
+        label.style.color = '';
+      }, 1500);
+    });
+  }
+  </script>
+</body>
+</html>
